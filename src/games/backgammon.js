@@ -120,8 +120,8 @@ const game = {
     pg.text('КУБИКИ', 0.4, yy, { size: 0.24, bold: true, color: '#666' });
     yy += 0.35;
     const net = 1.35;
-    diceNet(pg, 0.6, yy, net, [1, 2, 3, 4, 5, 6], { label: false });
-    diceNet(pg, 7.1, yy, net, [1, 2, 3, 4, 5, 6], { label: false });
+    diceNet(pg, 0.6, yy, net, [1, 2, 3, 5, 4, 6], { label: false });
+    diceNet(pg, 7.1, yy, net, [1, 2, 3, 5, 4, 6], { label: false });
     pg.text('два обычных кубика', 0.6, yy + 3 * net + 0.9, { size: 0.26 });
     // кубик удвоения
     const dx = 13.4;

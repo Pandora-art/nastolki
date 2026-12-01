@@ -411,12 +411,15 @@ export function trackBoard(g, o) {
         stroke: '#111',
         w: 0.012,
       });
-      cells.push({ n, x: cx, y: cy, w: cell, h: cell });
-      if (n <= total && o.numbers !== false) {
-        g.text(String(n), cx + cell / 2, cy + cell - 0.12, { size: o.numberSize || 0.22, anchor: 'middle', color: '#444' });
-      }
-      if (o.decor) o.decor(g, { n, x: cx, y: cy, w: cell, h: cell, special });
+      cells.push({ n, x: cx, y: cy, w: cell, h: cell, special });
     }
+  }
+  if (o.over) o.over(g, cells);
+  for (const c of cells) {
+    if (c.n <= total && o.numbers !== false) {
+      g.text(String(c.n), c.x + cell / 2, c.y + cell - 0.1, { size: o.numberSize || 0.22, anchor: 'middle', color: '#444' });
+    }
+    if (o.decor) o.decor(g, { n: c.n, x: c.x, y: c.y, w: cell, h: cell, special: c.special });
   }
   g.rect(x, y, w, h, { stroke: '#111', w: 0.03 });
   if (o.arrow) {
