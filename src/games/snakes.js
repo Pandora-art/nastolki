@@ -75,10 +75,13 @@ const game = {
     const top = pageTitle(g, 'Поле', '100 клеток · лестницы вверх, змеи вниз');
     const cell = 1.84;
     const x0 = (FIELD_W - 10 * cell) / 2, y0 = top + 0.45;
-    const cells = trackBoard(g, { x: x0, y: y0, cols: 10, rows: 10, cell, numbers: true, numberSize: 0.2, tint: ['#fffdf6', '#f0e7d2'] });
-    // змеи и лестницы поверх клеток, но под номерами (рисуем ещё раз номера? нет — номера уже под ними)
-    for (const [a, b] of LADDERS) ladder(g, cellCenter(cells, a), cellCenter(cells, b), cell);
-    for (const [a, b] of SNAKES) snake(g, cellCenter(cells, a), cellCenter(cells, b), cell);
+    trackBoard(g, {
+      x: x0, y: y0, cols: 10, rows: 10, cell, numbers: true, numberSize: 0.2, tint: ['#fffdf6', '#f0e7d2'],
+      over: (gg, cells) => {
+        for (const [a, b] of LADDERS) ladder(gg, cellCenter(cells, a), cellCenter(cells, b), cell);
+        for (const [a, b] of SNAKES) snake(gg, cellCenter(cells, a), cellCenter(cells, b), cell);
+      },
+    });
     g.text('СТАРТ', x0 + cell * 0.5, y0 + 10 * cell + 0.45, { size: 0.26, anchor: 'middle', bold: true });
     g.text('ФИНИШ', x0 + 10 * cell - cell * 0.5, y0 - 0.2, { size: 0.26, anchor: 'middle', bold: true });
     pages.push(bp);
