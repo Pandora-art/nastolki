@@ -30,13 +30,13 @@ const game = {
     const bp = newPage('domino-tiles', 'Костяшки');
     const g = bp.g;
     pageTitle(g, 'Костяшки', '28 шт. · вырежьте по пунктиру');
-    const w = 4.35, h = 2.1, gap = 0.18;
-    const x0 = (FIELD_W - (4 * w + 3 * gap)) / 2;
-    const y0 = 1.55;
+    const w = 5.9, h = 2.35, gap = 0.16;
+    const x0 = (FIELD_W - (3 * w + 2 * gap)) / 2;
+    const y0 = 1.4;
     let idx = 0;
     for (let a = 0; a <= 6; a++) {
       for (let b = a; b <= 6; b++) {
-        const col = idx % 4, row = Math.floor(idx / 4);
+        const col = idx % 3, row = Math.floor(idx / 3);
         const x = x0 + col * (w + gap);
         const y = y0 + row * (h + gap);
         cutRect(g, x, y, w, h, { dash: [0.12, 0.1] });
@@ -47,8 +47,8 @@ const game = {
         idx++;
       }
     }
-    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 7 * (h + gap) + 0.4, { size: 0.26, color: '#666' });
-    cutHint(g, 0.5, y0 + 7 * (h + gap) + 0.8, 'Режьте по внешнему пунктиру — внутри клетка остаётся целой.');
+    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 10 * (h + gap) + 0.25, { size: 0.26, color: '#666' });
+    cutHint(g, 0.5, y0 + 10 * (h + gap) + 0.6, 'Режьте по внешнему пунктиру.');
     pages.push(bp);
     return pages;
   },

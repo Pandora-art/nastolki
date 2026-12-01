@@ -76,9 +76,9 @@ const game = {
       if (!isCross(i, j)) continue;
       const cx = bx + i * cell2, cy = by + j * cell2;
       const start = j <= 1 || (j === 2) || (j === 3 && (i === 2 || i === 4)) || (j === 4 && (i === 2 || i === 4));
-      g.rect(cx, cy, cell2, cell2, { fill: start ? '#e9dfc8' : '#fff', stroke: '#111', w: 0.012 });
-      if (i === 3 && j === 3) foxFace(g, cx + cell2 / 2, cy + cell2 / 2, cell2 * 0.34);
-      else if (start) goose(g, cx + cell2 / 2, cy + cell2 / 2, cell2 * 0.36);
+      tg.rect(cx, cy, cell2, cell2, { fill: start ? '#e9dfc8' : '#fff', stroke: '#111', w: 0.012 });
+      if (i === 3 && j === 3) foxFace(tg, cx + cell2 / 2, cy + cell2 / 2, cell2 * 0.34);
+      else if (start) goose(tg, cx + cell2 / 2, cy + cell2 / 2, cell2 * 0.36);
     }
     cutHint(tg, 0.4, 20.5);
     pages.push(tp);

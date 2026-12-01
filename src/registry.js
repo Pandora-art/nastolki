@@ -3,10 +3,19 @@
 import chess from './games/chess.js';
 import checkers from './games/checkers.js';
 import backgammon from './games/backgammon.js';
+import ludo from './games/ludo.js';
+import snakes from './games/snakes.js';
+import mills from './games/mills.js';
+import fox from './games/fox.js';
+import battleship from './games/battleship.js';
+import domino from './games/domino.js';
+import cards from './games/cards.js';
+import tictactoe from './games/tictactoe.js';
+import memory from './games/memory.js';
 import { coverPage, rulesPage } from './components.js';
 import { getTheme } from './themes.js';
 
-export const GAMES = [chess, checkers, backgammon].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+export const GAMES = [chess, checkers, backgammon, ludo, snakes, mills, fox, battleship, domino, cards, tictactoe, memory].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 
 export const SECTIONS = [
   { id: 'classic', name: 'Классика', note: 'Проверенные игры, в которые играют все' },
