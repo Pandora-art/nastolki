@@ -17,6 +17,7 @@ const game = {
   subtitle: 'Классическая игра для двоих — доска и фигуры',
   theme: 'classic',
   category: 'chess',
+  group: 'classic',
   set: 'Классика',
   players: '2 игрока',
   age: '6+',

@@ -380,3 +380,64 @@ function drawRules(g, game, blocks, theme, size, mono) {
   g.text('НАСТОЛКИ · правила', x, 26.7, { size: 0.24, color: muted });
   return y;
 }
+
+// ───────────────────────── нумерованная дорожка ─────────────────────────
+
+/**
+ * Дорожка «змейкой» из пронумерованных клеток (для ходилок).
+ * Нумерация: 1 — в левом нижнем углу, дальше слева направо, следующий ряд — справа налево.
+ * @returns {Array<{n,x,y,w,h}>} клетки
+ */
+export function trackBoard(g, o) {
+  const { x, y, cols, rows, cell, total = cols * rows } = o;
+  const w = cols * cell, h = rows * cell;
+  const frame = o.frame ?? 0.34;
+  g.rect(x - frame, y - frame, w + 2 * frame, h + 2 * frame, { fill: o.frameFill || '#2c2a25', stroke: '#111', w: 0.03, r: 0.08 });
+  const cells = [];
+  const tint = o.tint || ['#ffffff', '#efe7d6'];
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      const dir = row % 2 === 0 ? col : cols - 1 - col;
+      const n = row * cols + dir + 1;
+      const cx = x + dir * cell;
+      const cy = y + (rows - 1 - row) * cell;
+      const special = o.isSpecial ? o.isSpecial(n) : false;
+      g.rect(cx, cy, cell, cell, {
+        fill: g.mono ? (special ? null : '#ffffff') : special ? o.specialFill || tint[1] : n % 2 ? tint[1] : tint[0],
+        pattern: g.mono ? (special ? 'dots' : null) : null,
+        stroke: '#111',
+        w: 0.012,
+      });
+      cells.push({ n, x: cx, y: cy, w: cell, h: cell });
+      if (n <= total && o.numbers !== false) {
+        g.text(String(n), cx + cell / 2, cy + cell - 0.12, { size: o.numberSize || 0.22, anchor: 'middle', color: '#444' });
+      }
+      if (o.decor) o.decor(g, { n, x: cx, y: cy, w: cell, h: cell, special });
+    }
+  }
+  g.rect(x, y, w, h, { stroke: '#111', w: 0.03 });
+  if (o.arrow) {
+    g.text('СТАРТ', x + cell * 0.5, y + h + 0.5, { size: 0.26, anchor: 'middle', bold: true });
+    g.text('ФИНИШ', x + w - cell * 0.5, y - 0.55, { size: 0.26, anchor: 'middle', bold: true });
+  }
+  return cells;
+}
+
+/** Мини-схема расстановки: доска n×n с подписями в клетках. */
+export function miniBoard(g, { x, y, cell, n, rows, colors = ['#f3e8d2', '#3f6b4a'], frame = 0.22 }) {
+  g.rect(x - frame, y - frame, n * cell + 2 * frame, n * cell + 2 * frame, { fill: '#2c2a25', stroke: '#111', w: 0.02, r: 0.05 });
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < n; i++) {
+      const dark = (i + j) % 2 === 1;
+      g.rect(x + i * cell, y + j * cell, cell, cell, { fill: g.mono ? (dark ? '#e6e6e6' : '#fff') : dark ? colors[1] : colors[0], stroke: '#111', w: 0.008 });
+    }
+  }
+  if (rows) {
+    rows.forEach((r, j) => {
+      r.forEach((txt, i) => {
+        if (!txt) return;
+        g.text(txt, x + (i + 0.5) * cell, y + (j + 0.62) * cell, { size: cell * 0.46, anchor: 'middle', bold: true, color: j < 2 ? '#111' : '#fff' });
+      });
+    });
+  }
+}
