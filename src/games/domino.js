@@ -42,13 +42,13 @@ const game = {
         cutRect(g, x, y, w, h, { dash: [0.12, 0.1] });
         g.rect(x + 0.04, y + 0.04, w - 0.08, h - 0.08, { fill: '#fffdf6', stroke: '#111', w: 0.025, r: 0.06 });
         g.line(x + w / 2, y + 0.12, x + w / 2, y + h - 0.12, { stroke: '#111', w: 0.02 });
-        dicePips(g, x + w / 4, y + h / 2, h * 0.78, a, { color: '#111' });
-        dicePips(g, x + w * 0.75, y + h / 2, h * 0.78, b, { color: '#111' });
+        dicePips(g, x + w / 4, y + h / 2, h * 1.12, a, { color: '#111' });
+        dicePips(g, x + w * 0.75, y + h / 2, h * 1.12, b, { color: '#111' });
         idx++;
       }
     }
-    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 10 * (h + gap) + 0.25, { size: 0.26, color: '#666' });
-    cutHint(g, 0.5, y0 + 10 * (h + gap) + 0.6, 'Режьте по внешнему пунктиру.');
+    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 10 * (h + gap) + 0.32, { size: 0.26, color: '#666' });
+    cutHint(g, 0.5, y0 + 10 * (h + gap) + 0.75, 'Режьте по внешнему пунктиру.');
     pages.push(bp);
     return pages;
   },
