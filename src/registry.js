@@ -2,10 +2,11 @@
 
 import chess from './games/chess.js';
 import checkers from './games/checkers.js';
+import backgammon from './games/backgammon.js';
 import { coverPage, rulesPage } from './components.js';
 import { getTheme } from './themes.js';
 
-export const GAMES = [chess, checkers].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+export const GAMES = [chess, checkers, backgammon].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 
 export const SECTIONS = [
   { id: 'classic', name: 'Классика', note: 'Проверенные игры, в которые играют все' },
