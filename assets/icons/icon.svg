@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="#2f5d50"/>
+  <rect x="150" y="150" width="520" height="520" rx="70" fill="#f7f1e3" transform="rotate(-7 410 410)"/>
+  <g fill="#2f5d50">
+    <circle cx="260" cy="280" r="44"/><circle cx="410" cy="250" r="44"/><circle cx="555" cy="220" r="44"/>
+    <circle cx="230" cy="430" r="44"/><circle cx="390" cy="405" r="44"/><circle cx="540" cy="380" r="44"/>
+    <circle cx="205" cy="580" r="44"/><circle cx="360" cy="555" r="44"/><circle cx="515" cy="530" r="44"/>
+  </g>
+  <circle cx="390" cy="405" r="66" fill="#b4552f"/>
+  <g transform="rotate(18 700 690)">
+    <rect x="600" y="600" width="330" height="330" rx="60" fill="#c9a227"/>
+    <circle cx="680" cy="680" r="26" fill="#2f1f1a"/><circle cx="850" cy="680" r="26" fill="#2f1f1a"/>
+    <circle cx="680" cy="850" r="26" fill="#2f1f1a"/><circle cx="850" cy="850" r="26" fill="#2f1f1a"/>
+    <circle cx="765" cy="765" r="26" fill="#2f1f1a"/>
+  </g>
+</svg>

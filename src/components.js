@@ -162,36 +162,24 @@ export function cardSheet(g, cards, { x = 0.3, y = 1.35, w = 18.4, h = 25.2, col
 
 // ───────────────────────── кубик ─────────────────────────
 
-/** Развёртка кубика: крест из 6 квадратов, клапаны для склейки. */
+/** Развёртка кубика: крест из 6 квадратов. */
 export function diceNet(g, x, y, size, faces = [1, 2, 3, 4, 5, 6], { label = true } = {}) {
   const s = size;
-  const cells = [
-    [1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2],
-  ];
-  const tab = s * 0.32;
-  // клапаны (рисуем до граней, чтобы грани перекрыли лишние линии)
-  const trapezoid = (x1, y1, x2, y2, x3, y3, x4, y4) => g.path([{ x: x1, y: y1 }, { x: x2, y: y2 }, { x: x3, y: y3 }, { x: x4, y: y4 }], { fill: '#ffffff', stroke: '#111', w: 0.02, closed: true });
-  trapezoid(x + s * 0.35, y, x + s * 1.65, y, x + s * 1.55, y - tab, x + s * 0.45, y - tab);
-  trapezoid(x, y + s * 1.35, x, y + s * 1.65, x - tab, y + s * 1.55, x - tab, y + s * 1.45);
-  trapezoid(x + 4 * s, y + s * 1.35, x + 4 * s, y + s * 1.65, x + 4 * s + tab, y + s * 1.55, x + 4 * s + tab, y + s * 1.45);
-  trapezoid(x + s * 0.35, y + 3 * s, x + s * 1.65, y + 3 * s, x + s * 1.55, y + 3 * s + tab, x + s * 0.45, y + 3 * s + tab);
+  const cells = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]];
   cells.forEach(([i, j], k) => {
     const cx = x + i * s, cy = y + j * s;
-    g.rect(cx, cy, s, s, { fill: '#ffffff', stroke: '#111', w: 0.025 });
-    die(g, cx + s / 2, cy + s / 2, s * 0.82, faces[k], { w: 0.02 });
+    g.rect(cx, cy, s, s, { fill: '#ffffff', stroke: '#111', w: 0.03 });
+    die(g, cx + s / 2, cy + s / 2, s * 0.8, faces[k], { w: 0.022 });
   });
-  // линии сгиба между гранями
-  const fold = (x1, y1, x2, y2) => g.line(x1, y1, x2, y2, { stroke: '#777', w: 0.012, dash: [0.1, 0.08] });
-  fold(x + s, y + s, x + 2 * s, y + s);
-  fold(x + 2 * s, y + s, x + 3 * s, y + s);
-  fold(x + 3 * s, y + s, x + 4 * s, y + s);
+  // пунктир — линии сгиба
+  const fold = (x1, y1, x2, y2) => g.line(x1, y1, x2, y2, { stroke: '#777', w: 0.014, dash: [0.1, 0.08] });
+  fold(x + s, y + s, x + 3 * s, y + s);
   fold(x + s, y + 2 * s, x + 2 * s, y + 2 * s);
-  fold(x + 2 * s, y + 2 * s, x + 3 * s, y + 2 * s);
   fold(x + s, y, x + s, y + s);
   fold(x + 2 * s, y + s, x + 2 * s, y + 2 * s);
   fold(x + s, y + 2 * s, x + s, y + 3 * s);
-  if (label) g.text('согните по пунктиру, склейте клапаны', x - tab, y + 3 * s + tab + 0.3, { size: FS.tiny, color: '#6b6b6b' });
-  return { w: 4 * s + 2 * tab, h: 3 * s + tab };
+  if (label) g.text('согните по пунктиру и склейте рёбра', x, y + 3 * s + 0.35, { size: FS.tiny, color: '#6b6b6b' });
+  return { w: 4 * s, h: 3 * s };
 }
 
 // ───────────────────────── обложка ─────────────────────────

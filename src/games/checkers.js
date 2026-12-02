@@ -3,9 +3,9 @@
 import { FIELD_W, newPage, circleParts, checkerBoard, pageTitle, cutHint, rule } from '../components.js';
 import { crown } from '../art/pieces.js';
 
-function piece(g, cx, cy, r, white, king = false) {
-  const fill = white ? '#f7efdc' : '#23201c';
-  g.circle(cx, cy, r, { fill, stroke: '#111111', w: 0.035 });
+function piece(g, cx, cy, r, white, king = false, mono = false) {
+  const fill = mono ? (white ? '#ffffff' : '#111111') : white ? '#f7efdc' : '#23201c';
+  g.circle(cx, cy, r, { fill, stroke: '#111111', w: 0.04 });
   g.circle(cx, cy, r * 0.8, { stroke: white ? '#c9bda4' : '#59524a', w: 0.03 });
   g.circle(cx, cy, r * 0.62, { fill: king ? (white ? '#111' : '#f7efdc') : null, stroke: white ? '#c9bda4' : '#59524a', w: 0.02 });
   if (king) crown(g, cx, cy + r * 0.05, r * 0.8, { fill: white ? '#f7efdc' : '#23201c', stroke: white ? '#f7efdc' : '#23201c', w: 0 });
@@ -59,10 +59,11 @@ const game = {
     ] },
     { note: 'Короны кладутся на шашку сверху — фишка остаётся той же, просто теперь она дамка. Это удобнее, чем переворачивать шашку.' },
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
 
-    const bp = newPage('checkers-board', 'Доска');
+    const bp = newPage('checkers-board', 'Доска', { mono });
     const g = bp.g;
     const top = pageTitle(g, 'Доска', '8 × 8 · играют на тёмных клетках');
     const cell = 2.2;
@@ -80,20 +81,20 @@ const game = {
     g.text('Дамка — положите сверху корону с листа «Шашки».', 0.5, ly + 3.25, { size: 0.28 });
     pages.push(bp);
 
-    const pp = newPage('checkers-pieces', 'Шашки');
+    const pp = newPage('checkers-pieces', 'Шашки', { mono });
     const pg = pp.g;
     pageTitle(pg, 'Шашки и короны', '24 шашки + 8 корон · вырежьте по пунктиру');
     let yy = 1.75;
     pg.text('БЕЛЫЕ', 0.4, yy, { size: 0.28, bold: true, color: '#666' });
     yy += 0.2;
     const whiteItems = [];
-    for (let i = 0; i < 12; i++) whiteItems.push({ r: 1.1, draw: (gg, cx, cy, r) => piece(gg, cx, cy, r, true) });
+    for (let i = 0; i < 12; i++) whiteItems.push({ r: 1.1, draw: (gg, cx, cy, r) => piece(gg, cx, cy, r, true, false, mono) });
     const h1 = circleParts(pg, whiteItems, { x: 0.5, y: yy, w: 18, gap: 0.24, maxR: 1.1 });
     yy += h1 + 0.4;
     pg.text('ЧЁРНЫЕ', 0.4, yy, { size: 0.28, bold: true, color: '#666' });
     yy += 0.2;
     const blackItems = [];
-    for (let i = 0; i < 12; i++) blackItems.push({ r: 1.1, draw: (gg, cx, cy, r) => piece(gg, cx, cy, r, false) });
+    for (let i = 0; i < 12; i++) blackItems.push({ r: 1.1, draw: (gg, cx, cy, r) => piece(gg, cx, cy, r, false, false, mono) });
     const h2 = circleParts(pg, blackItems, { x: 0.5, y: yy, w: 18, gap: 0.24, maxR: 1.1 });
     yy += h2 + 0.4;
     pg.text('КОРОНЫ ДЛЯ ДАМОК (8 шт.)', 0.4, yy, { size: 0.28, bold: true, color: '#666' });

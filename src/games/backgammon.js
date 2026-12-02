@@ -34,12 +34,12 @@ function drawBoard(g, { x, y, w, h, mono }) {
   // направление движения
   g.text('белые идут так →', inx + 0.1, iny + inh + 0.3, { size: 0.2, color: mono ? '#111' : '#f3e8d2' });
   g.text('← чёрные идут так', inx + inw - 2.55, iny - 0.12, { size: 0.2, color: mono ? '#111' : '#f3e8d2' });
-  g.text('БАР', inx + halfW + 0.12, midY + 0.45, { size: 0.16, color: mono ? '#111' : '#f3e8d2', angle: 90 });
+  g.text('БАР', inx + halfW + 0.12, midY + 0.5, { size: 0.2, color: mono ? '#111' : '#f3e8d2', angle: 90 });
   return { inx, iny, inw, inh, midY, barW, halfW };
 }
 
-function chip(g, cx, cy, r, white) {
-  g.circle(cx, cy, r, { fill: white ? '#f7efdc' : '#23201c', stroke: '#111', w: 0.03 });
+function chip(g, cx, cy, r, white, mono = false) {
+  g.circle(cx, cy, r, { fill: mono ? (white ? '#fff' : '#111') : white ? '#f7efdc' : '#23201c', stroke: '#111', w: 0.035 });
   g.circle(cx, cy, r * 0.62, { stroke: white ? '#b9ac93' : '#6b6157', w: 0.02 });
 }
 
@@ -88,10 +88,11 @@ const game = {
     'Перед броском игрок может предложить удвоение. Соперник либо принимает (партия идёт за двойную ставку), либо сдаётся. Кубик показывает текущую ставку: 2, 4, 8, 16, 32, 64.',
     { note: 'Длинные нарды проще: шашки не бьются «на проходе», а дом — 6 последних пунктов. Если вы только учитесь, играйте без кубика удвоения.' },
   ],
-  build({ mono }) {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
 
-    const bp = newPage('backgammon-board', 'Доска');
+    const bp = newPage('backgammon-board', 'Доска', { mono });
     const g = bp.g;
     const top = pageTitle(g, 'Доска', '24 пункта · дом в правом нижнем углу у белых');
     const board = drawBoard(g, { x: 0.7, y: top + 0.35, w: 17.6, h: 18.6, mono });
@@ -104,7 +105,7 @@ const game = {
     g.text('чёрные', 10.1, ly + 0.6, { size: 0.24, color: '#666' });
     pages.push(bp);
 
-    const pp = newPage('backgammon-parts', 'Шашки и кубики');
+    const pp = newPage('backgammon-parts', 'Шашки и кубики', { mono });
     const pg = pp.g;
     pageTitle(pg, 'Шашки и кубики', '30 шашек · развёртки кубиков');
     let yy = 1.6;
@@ -112,7 +113,7 @@ const game = {
     yy += 0.15;
     for (const white of [true, false]) {
       const items = [];
-      for (let i = 0; i < 15; i++) items.push({ r: 0.72, draw: (gg, cx, cy, r) => chip(gg, cx, cy, r, white) });
+      for (let i = 0; i < 15; i++) items.push({ r: 0.72, draw: (gg, cx, cy, r) => chip(gg, cx, cy, r, white, mono) });
       yy += circleParts(pg, items, { x: 0.5, y: yy, w: 18, gap: 0.2, maxR: 0.72 }) + 0.15;
     }
     // кубики

@@ -12,10 +12,12 @@ import domino from './games/domino.js';
 import cards from './games/cards.js';
 import tictactoe from './games/tictactoe.js';
 import memory from './games/memory.js';
+import themed from './games/themed.js';
+import totalRickall from './games/total-rickall.js';
 import { coverPage, rulesPage } from './components.js';
 import { getTheme } from './themes.js';
 
-export const GAMES = [chess, checkers, backgammon, ludo, snakes, mills, fox, battleship, domino, cards, tictactoe, memory].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+export const GAMES = [chess, checkers, backgammon, ludo, snakes, mills, fox, battleship, domino, cards, tictactoe, memory, ...themed, totalRickall];
 
 export const SECTIONS = [
   { id: 'classic', name: 'Классика', note: 'Проверенные игры, в которые играют все' },
@@ -65,6 +67,11 @@ export function buildGame(id, opts = {}) {
   const own = game.build(o) || [];
   pages.push(...own);
   if (o.rules) pages.push(rulesPage(game, o));
+  const theme = getTheme(game.theme);
+  for (const pg of pages) {
+    pg.accent = theme.band;
+    pg.accent2 = theme.accent;
+  }
   return { game, pages, opts: o };
 }
 

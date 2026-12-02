@@ -1,0 +1,19 @@
+«Настолки» — компоненты и лицензии
+====================================
+
+Electron (включая Chromium и Node.js)
+  Лицензия: MIT (Electron), BSD-3-Clause и другие открытые лицензии (Chromium, Node.js)
+  Сайт: https://www.electronjs.org/
+
+Roboto (шрифт; в PDF и SVG буквы встроены контурами)
+  Лицензия: Apache License 2.0
+  Сайт: https://fonts.google.com/specimen/Roboto
+  Файл лицензии: assets/LICENSE-Roboto-OFL.txt
+
+esbuild (только для сборки, в готовую программу не входит)
+  Лицензия: MIT
+
+resedit, @electron/asar (только для сборки)
+  Лицензия: MIT
+
+Исходный код «Настолок» распространяется по лицензии MIT.

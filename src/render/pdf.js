@@ -70,7 +70,8 @@ function primBox(p) {
       }
     }
   };
-  scan(p.d);
+  if (p.d) scan(p.d);
+  if (p.clip) scan(p.clip);
   if (p.items) for (const q of p.items) scan(q.d);
   const pad = (p.w || 0) + 0.05;
   p._b = { minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad };
@@ -141,6 +142,17 @@ function drawSheet(page, pg, no, total, meta) {
   page.m(FIELD.x, 1.02).l(FIELD.x + FIELD.w, 1.02).S();
 
   drawPrims(page, pg.g.prims, FIELD.x, FIELD.y, { x: 0, y: 0, w: pg.g.W, h: pg.g.H });
+
+  // цветные полосы темы — чтобы листы было приятно печатать
+  if (pg.accent) {
+    page.fillColor(pg.accent);
+    page.rect(FIELD.x, 1.1, FIELD.w, 0.1).f();
+    page.rect(FIELD.x, 28.62, FIELD.w, 0.08).f();
+  }
+  if (pg.accent2) {
+    page.fillColor(pg.accent2);
+    page.rect(FIELD.x, 28.62, FIELD.w * 0.28, 0.08).f();
+  }
 
   // низ: напоминание про масштаб — на первом листе
   if (no === 1) {
@@ -271,6 +283,7 @@ export function pageProblems(pg, tol = 0.02) {
     for (const p of prims) {
       if (p.items) walk(p.items);
       if (p.clip) walk([{ d: p.clip }]);
+      if (!p.d) continue;
       for (const c of p.d) {
         for (let i = 1; i < c.length; i += 2) {
           const x = c[i], y = c[i + 1];

@@ -65,11 +65,12 @@ const game = {
     { h: 'Обозначения на фишках' },
     'Фигуры — на круглых фишках: белые нарисованы контуром, чёрные — залиты. Вырежьте по пунктиру и поставьте на доску. Если фишка потерялась, её легко напечатать заново.',
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
 
     // ── доска
-    const bp = newPage('chess-board', 'Доска');
+    const bp = newPage('chess-board', 'Доска', { mono });
     const g = bp.g;
     const top = pageTitle(g, 'Доска', '8 × 8 · белое поле справа внизу');
     const cell = 2.24;
@@ -87,7 +88,7 @@ const game = {
     pages.push(bp);
 
     // ── фигуры
-    const pp = newPage('chess-pieces', 'Фигуры');
+    const pp = newPage('chess-pieces', 'Фигуры', { mono });
     const pg = pp.g;
     pageTitle(pg, 'Фигуры', '32 шт. · вырежьте по пунктиру');
     const mk = (white) => {

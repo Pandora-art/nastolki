@@ -3,18 +3,18 @@ import { FIELD_W, newPage, pageTitle, cutHint } from '../components.js';
 
 const LETTERS = 'АБВГДЕЖЗИК';
 
-function grid(g, x, y, cell, { mine }) {
+function grid(g, x, y, cell, { mine, mono }) {
   const n = 10;
-  g.rect(x - 0.38, y - 0.38, n * cell + 0.76, n * cell + 0.76, { fill: '#2c3a44', stroke: '#111', w: 0.03, r: 0.06 });
+  g.rect(x - 0.38, y - 0.38, n * cell + 0.76, n * cell + 0.76, { fill: mono ? '#fff' : '#2c3a44', stroke: '#111', w: mono ? 0.05 : 0.03, r: 0.06 });
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-    g.rect(x + i * cell, y + j * cell, cell, cell, { fill: (i + j) % 2 ? '#eef4f6' : '#ffffff', stroke: '#8fa3ad', w: 0.012 });
+    g.rect(x + i * cell, y + j * cell, cell, cell, { fill: mono || (i + j) % 2 ? '#ffffff' : '#eef4f6', stroke: mono ? '#111' : '#8fa3ad', w: mono ? 0.02 : 0.012 });
   }
   for (let i = 0; i < n; i++) {
-    g.text(LETTERS[i], x + (i + 0.5) * cell, y - 0.14, { size: 0.24, anchor: 'middle', bold: true, color: '#dfe9ee' });
+    g.text(LETTERS[i], x + (i + 0.5) * cell, y - 0.14, { size: 0.24, anchor: 'middle', bold: true, color: mono ? '#111' : '#dfe9ee' });
     g.text(LETTERS[i], x + (i + 0.5) * cell, y + n * cell + 0.32, { size: 0.22, anchor: 'middle', color: '#555' });
   }
   for (let j = 0; j < n; j++) {
-    g.text(String(j + 1), x - 0.2, y + (j + 0.5) * cell + 0.08, { size: 0.22, anchor: 'middle', bold: true, color: '#dfe9ee' });
+    g.text(String(j + 1), x - 0.2, y + (j + 0.5) * cell + 0.08, { size: 0.22, anchor: 'middle', bold: true, color: mono ? '#111' : '#dfe9ee' });
     g.text(String(j + 1), x + n * cell + 0.2, y + (j + 0.5) * cell + 0.08, { size: 0.2, anchor: 'middle', color: '#555' });
   }
   g.rect(x, y, n * cell, n * cell, { stroke: '#111', w: 0.03 });
@@ -46,15 +46,16 @@ const game = {
     { h: 'Победа' }, 'Побеждает тот, кто первым потопил весь флот. Если играете на очки — считайте попадания.',
     { note: 'Печатайте листы по два экземпляра: каждому игроку нужны и «Мой флот», и «Противник».' },
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
-    const cell = 1.55;
+    const cell = 1.72;
     const x = (FIELD_W - 10 * cell) / 2 + 0.15;
 
-    const mine = newPage('battleship-mine', 'Мой флот');
+    const mine = newPage('battleship-mine', 'Мой флот', { mono });
     const g = mine.g;
     const t1 = pageTitle(g, 'Мой флот', 'Расставьте корабли и отмечайте попадания');
-    grid(g, x, t1 + 0.55, cell, { mine: true });
+    grid(g, x, t1 + 0.55, cell, { mine: true, mono });
     // флот
     let yy = t1 + 0.55 + 10 * cell + 1.0;
     g.text('ФЛОТ', 0.5, yy, { size: 0.26, bold: true, color: '#666' });
@@ -62,17 +63,17 @@ const game = {
     const fleet = [[4, 1], [3, 2], [2, 3], [1, 4]];
     fleet.forEach(([len, count]) => {
       for (let k = 0; k < count; k++) {
-        g.rect(0.6 + k * 0.45, yy, len * 0.4, 0.4, { fill: '#dfe9ee', stroke: '#111', w: 0.02 });
+        g.rect(0.6 + k * 0.45, yy, len * 0.4, 0.4, { fill: mono ? '#fff' : '#dfe9ee', stroke: '#111', w: 0.02 });
       }
       g.text(`${len}-палубный × ${count}`, 3.6, yy + 0.32, { size: 0.26 });
       yy += 0.55;
     });
     pages.push(mine);
 
-    const enemy = newPage('battleship-enemy', 'Противник');
+    const enemy = newPage('battleship-enemy', 'Противник', { mono });
     const g2 = enemy.g;
     const t2 = pageTitle(g2, 'Поле противника', 'Отмечайте попадания и промахи');
-    grid(g2, x, t2 + 0.55, cell, { mine: false });
+    grid(g2, x, t2 + 0.55, cell, { mine: false, mono });
     g2.text('Крестик — попал. Точка — мимо. Обведите потопленный корабль.', 0.5, t2 + 0.55 + 10 * cell + 1.3, { size: 0.27 });
     g2.text('Печатайте этот лист дважды — по одному каждому игроку.', 0.5, t2 + 0.55 + 10 * cell + 1.7, { size: 0.26, color: '#666' });
     pages.push(enemy);

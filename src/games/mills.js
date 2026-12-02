@@ -14,7 +14,8 @@ const LINES = [
   [[3, 0], [3, 2]], [[3, 4], [3, 6]], [[0, 3], [2, 3]], [[4, 3], [6, 3]],
 ];
 
-const game = {
+export function makeMills(overrides = {}) {
+  const game = {
   id: 'mills', name: 'Мельница', subtitle: 'Древняя логическая игра: стройте мельницы и запирайте соперника',
   theme: 'classic', category: 'logic', group: 'classic',
   players: '2 игрока', age: '7+', minutes: '15–40 мин',
@@ -38,34 +39,35 @@ const game = {
     { h: 'Варианты' }, 'Для детей можно играть без снятия фишек: цель — просто занять три точки в ряд. Для опытных — «летающие фишки»: при трёх фишках разрешено ставить их на любую свободную точку.',
     { note: 'Совет: держите свои фишки так, чтобы они могли быстро собрать мельницу и при этом не запирали друг друга.' },
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
+    const th = getTheme(this.theme || 'classic');
     const pages = [];
-    const bp = newPage('mills-board', 'Поле');
+    const bp = newPage('mills-board', 'Поле', { mono });
     const g = bp.g;
     const top = pageTitle(g, 'Поле', '24 точки · 3 кольца');
     const cell = 2.35, board = 6 * cell;
     const x0 = (FIELD_W - board) / 2, y0 = top + 0.5;
     const px = (i) => x0 + i * cell, py = (j) => y0 + j * cell;
     // линии
-    for (const [[i1, j1], [i2, j2]] of LINES) g.line(px(i1), py(j1), px(i2), py(j2), { stroke: '#3a332b', w: 0.05, cap: 'round' });
+    for (const [[i1, j1], [i2, j2]] of LINES) g.line(px(i1), py(j1), px(i2), py(j2), { stroke: mono ? '#111' : th.band, w: 0.05, cap: 'round' });
     // точки
     for (const [i, j] of POINTS) {
-      g.circle(px(i), py(j), cell * 0.13, { fill: '#fffdf6', stroke: '#111', w: 0.03 });
+      g.circle(px(i), py(j), cell * 0.13, { fill: mono ? '#fff' : '#fffdf6', stroke: '#111', w: 0.04 });
     }
     g.text('Три фишки в ряд по любой линии — мельница.', 0.5, y0 + board + 0.6, { size: 0.28 });
     g.text('Фишки ставятся на точки.', 0.5, y0 + board + 0.95, { size: 0.26, color: '#666' });
     pages.push(bp);
 
-    const tp = newPage('mills-pieces', 'Фишки');
+    const tp = newPage('mills-pieces', 'Фишки', { mono });
     const tg = tp.g;
     pageTitle(tg, 'Фишки', '9 + 9 · вырежьте по пунктиру');
-    const th = getTheme('classic');
     let yy = 1.6;
     for (let k = 0; k < 2; k++) {
       tg.text(k ? 'ЧЁРНЫЕ' : 'БЕЛЫЕ', 0.4, yy, { size: 0.26, bold: true, color: '#666' });
       yy += 0.15;
       const items = [];
-      for (let i = 0; i < 9; i++) items.push({ r: 0.95, draw: (gg, cx, cy, r) => playerToken(gg, cx, cy, r, { mono: false, theme: th, player: k }) });
+      for (let i = 0; i < 9; i++) items.push({ r: 0.95, draw: (gg, cx, cy, r) => playerToken(gg, cx, cy, r, { mono, theme: th, player: k }) });
       yy += circleParts(tg, items, { x: 0.5, y: yy, w: 18, gap: 0.25, maxR: 0.95 }) + 0.3;
     }
     cutHint(tg, 0.4, yy);
@@ -74,4 +76,7 @@ const game = {
   },
 };
 
-export default game;
+  return { ...game, ...overrides };
+}
+
+export default makeMills();

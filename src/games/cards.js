@@ -10,25 +10,28 @@ const SUITS = [
   { id: 'club', name: 'трефы', color: '#111111' },
 ];
 
-function card(g, x, y, w, h, rank, suit) {
-  g.rect(x + 0.04, y + 0.04, w - 0.08, h - 0.08, { fill: '#fffdf8', stroke: '#111', w: 0.03, r: 0.12 });
-  g.rect(x + 0.16, y + 0.16, w - 0.32, h - 0.32, { stroke: suit.color, w: 0.012, r: 0.08 });
+function card(g, x, y, w, h, rank, suit, mono) {
+  const red = suit.color !== '#111111';
+  const ink = mono ? '#111' : suit.color;
+  const suitOpts = mono ? { fill: red ? '#ffffff' : '#111111', stroke: '#111111', w: 0.02 } : { fill: suit.color };
+  g.rect(x + 0.04, y + 0.04, w - 0.08, h - 0.08, { fill: '#fffdf8', stroke: '#111', w: 0.035, r: 0.12 });
+  g.rect(x + 0.16, y + 0.16, w - 0.32, h - 0.32, { stroke: ink, w: 0.012, r: 0.08 });
   // верхний левый угол
-  g.text(rank, x + 0.32, y + 0.92, { size: 0.72, bold: true, color: suit.color });
-  drawSuit(g, suit.id, x + 0.55, y + 1.28, 0.42, { fill: suit.color });
+  g.text(rank, x + 0.32, y + 0.92, { size: 0.72, bold: true, color: ink });
+  drawSuit(g, suit.id, x + 0.55, y + 1.28, 0.42, suitOpts);
   // нижний правый угол (перевёрнут)
-  g.text(rank, x + w - 0.32, y + h - 0.42, { size: 0.72, bold: true, color: suit.color, anchor: 'end', angle: 180 });
-  drawSuit(g, suit.id, x + w - 0.55, y + h - 1.28, 0.42, { fill: suit.color });
+  g.text(rank, x + w - 0.3, y + h - 0.45, { size: 0.6, bold: true, color: ink, anchor: 'end' });
+  drawSuit(g, suit.id, x + w - 0.55, y + h - 1.0, 0.38, suitOpts);
   // центр
   const cx = x + w / 2, cy = y + h / 2;
   if (['В', 'Д', 'К'].includes(rank)) {
-    g.rect(cx - 1.35, cy - 1.95, 2.7, 3.9, { stroke: suit.color, w: 0.02, r: 0.35 });
-    g.text(rank, cx, cy + 0.55, { size: 1.9, bold: true, anchor: 'middle', color: suit.color });
-    drawSuit(g, suit.id, cx, cy - 1.35, 0.75, { fill: suit.color });
-    g.text('карта', cx, cy + 1.35, { size: 0.22, anchor: 'middle', color: suit.color });
+    g.rect(cx - 1.35, cy - 1.95, 2.7, 3.9, { stroke: ink, w: 0.02, r: 0.35 });
+    g.text(rank, cx, cy + 0.55, { size: 1.9, bold: true, anchor: 'middle', color: ink });
+    drawSuit(g, suit.id, cx, cy - 1.35, 0.75, suitOpts);
+    g.text('карта', cx, cy + 1.35, { size: 0.22, anchor: 'middle', color: ink });
   } else {
-    drawSuit(g, suit.id, cx, cy, 2.6, { fill: suit.color });
-    if (rank === '10') g.text('10', cx, cy + 2.55, { size: 0.42, anchor: 'middle', bold: true, color: suit.color });
+    drawSuit(g, suit.id, cx, cy, 2.6, suitOpts);
+    if (rank === '10') g.text('10', cx, cy + 2.55, { size: 0.42, anchor: 'middle', bold: true, color: ink });
   }
 }
 
@@ -55,11 +58,12 @@ const game = {
     { h: 'Как печатать' }, 'Карты уже с линиями реза. Печатайте на плотной бумаге 160–200 г/м², иначе карты будут просвечивать. Если есть ламинатор — заламинируйте, карты прослужат дольше.',
     { note: 'Рубашки не нужны: обратная сторона карт белая, и все карты выглядят одинаково. Если хотите узор — напечатайте лист с узором на обороте.' },
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
     const perPage = 9;
     for (let p = 0; p < 4; p++) {
-      const pg = newPage(`cards-${p + 1}`, `Карты ${p + 1}/4`);
+      const pg = newPage(`cards-${p + 1}`, `Карты ${p + 1}/4`, { mono });
       const g = pg.g;
       pageTitle(g, 'Колода 36 карт', `лист ${p + 1} из 4 · вырежьте по пунктиру`);
       const list = [];
@@ -68,7 +72,7 @@ const game = {
         if (idx >= 36) break;
         const suit = SUITS[Math.floor(idx / 9)];
         const rank = RANKS[idx % 9];
-        list.push({ draw: (gg, x, y, w, h) => card(gg, x, y, w, h, rank, suit) });
+        list.push({ draw: (gg, x, y, w, h) => card(gg, x, y, w, h, rank, suit, mono) });
       }
       cardSheet(g, list, { x: 0.35, y: 1.35, w: 18.3, h: 24.6, cols: 3, rows: 3, gap: 0.18 });
       cutHint(g, 0.4, 26.4, 'Режьте по пунктиру. Углы карт — скруглённые, обрезайте аккуратно.');

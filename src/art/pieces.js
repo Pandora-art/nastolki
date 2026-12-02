@@ -182,11 +182,11 @@ export function chessPiece(g, kind, cx, yBase, h, st) {
 // ───────────────────────── карты ─────────────────────────
 
 /** Сердце/пика/треф — готовые контуры (для карт и мастей). */
-export function drawSuit(g, name, cx, cy, size, { fill, stroke = null, w = 0 } = {}) {
+export function drawSuit(g, name, cx, cy, size, { fill, stroke = null, w = 0, pattern = null } = {}) {
   const k = size;
   const p = (x, y) => ({ x: cx + (x - 0.5) * k, y: cy + (y - 0.5) * k });
   if (name === 'diamond') {
-    g.path([p(0.5, 0.03), p(0.95, 0.5), p(0.5, 0.97), p(0.05, 0.5)], { fill, stroke, w, closed: true });
+    g.path([p(0.5, 0.03), p(0.95, 0.5), p(0.5, 0.97), p(0.05, 0.5)], { fill, stroke, w, pattern, closed: true });
     return;
   }
   if (name === 'heart') {
@@ -199,7 +199,7 @@ export function drawSuit(g, name, cx, cy, size, { fill, stroke = null, w = 0 } =
         ['C', ...Object.values(p(0.9, 0.2)), ...Object.values(p(0.92, 0.62)), ...Object.values(p(0.5, 0.9))],
         ['Z'],
       ],
-      { fill, stroke, w },
+      { fill, stroke, w, pattern },
     );
     return;
   }
@@ -219,16 +219,16 @@ export function drawSuit(g, name, cx, cy, size, { fill, stroke = null, w = 0 } =
         ['C', ...Object.values(p(0.95, 0.4)), ...Object.values(p(0.7, 0.22)), ...Object.values(p(0.5, 0.05))],
         ['Z'],
       ],
-      { fill, stroke, w },
+      { fill, stroke, w, pattern },
     );
     return;
   }
   // треф
   const r = size * 0.22;
-  g.circle(cx, cy - size * 0.2, r, { fill, stroke, w });
-  g.circle(cx - size * 0.21, cy + size * 0.08, r, { fill, stroke, w });
-  g.circle(cx + size * 0.21, cy + size * 0.08, r, { fill, stroke, w });
-  g.path([p(0.45, 0.72), p(0.55, 0.72), p(0.6, 0.94), p(0.4, 0.94)], { fill, stroke, w, closed: true });
+  g.circle(cx, cy - size * 0.2, r, { fill, stroke, w, pattern });
+  g.circle(cx - size * 0.21, cy + size * 0.08, r, { fill, stroke, w, pattern });
+  g.circle(cx + size * 0.21, cy + size * 0.08, r, { fill, stroke, w, pattern });
+  g.path([p(0.45, 0.72), p(0.55, 0.72), p(0.6, 0.94), p(0.4, 0.94)], { fill, stroke, w, pattern, closed: true });
 }
 
 /** Маленькая корона (дамка в шашках, «король»). */

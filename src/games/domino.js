@@ -25,12 +25,13 @@ const game = {
     { h: 'Счёт' }, 'Очки на руках — сумма точек на всех костяшках. Победитель записывает себе сумму очков соперников. Играют до 100 или 150 очков.',
     { note: 'Для детей можно играть без счёта и без «базара» — просто выкладывать костяшки по очереди.' },
   ],
-  build() {
+  build(opts = {}) {
+    const mono = !!opts.mono;
     const pages = [];
-    const bp = newPage('domino-tiles', 'Костяшки');
+    const bp = newPage('domino-tiles', 'Костяшки', { mono });
     const g = bp.g;
     pageTitle(g, 'Костяшки', '28 шт. · вырежьте по пунктиру');
-    const w = 5.9, h = 2.35, gap = 0.16;
+    const w = 5.9, h = 2.3, gap = 0.15;
     const x0 = (FIELD_W - (3 * w + 2 * gap)) / 2;
     const y0 = 1.4;
     let idx = 0;
@@ -40,15 +41,15 @@ const game = {
         const x = x0 + col * (w + gap);
         const y = y0 + row * (h + gap);
         cutRect(g, x, y, w, h, { dash: [0.12, 0.1] });
-        g.rect(x + 0.04, y + 0.04, w - 0.08, h - 0.08, { fill: '#fffdf6', stroke: '#111', w: 0.025, r: 0.06 });
+        g.rect(x + 0.04, y + 0.04, w - 0.08, h - 0.08, { fill: mono ? '#ffffff' : '#fffdf6', stroke: '#111', w: 0.03, r: 0.06 });
         g.line(x + w / 2, y + 0.12, x + w / 2, y + h - 0.12, { stroke: '#111', w: 0.02 });
         dicePips(g, x + w / 4, y + h / 2, h * 1.12, a, { color: '#111' });
         dicePips(g, x + w * 0.75, y + h / 2, h * 1.12, b, { color: '#111' });
         idx++;
       }
     }
-    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 10 * (h + gap) + 0.32, { size: 0.26, color: '#666' });
-    cutHint(g, 0.5, y0 + 10 * (h + gap) + 0.75, 'Режьте по внешнему пунктиру.');
+    g.text('Точки — как на кубике: 0 (пусто) … 6.', 0.5, y0 + 10 * (h + gap) + 0.28, { size: 0.26, color: '#666' });
+    cutHint(g, 0.5, y0 + 10 * (h + gap) + 0.66);
     pages.push(bp);
     return pages;
   },

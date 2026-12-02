@@ -219,9 +219,16 @@ export class Graphics {
   shape(d, { fill = null, stroke = null, w = 0.025, dash = null, cap = 'butt', join = 'miter', pattern = null, opacity = 1 } = {}) {
     this.stats.shapes++;
     if (pattern) {
-      const pts = d.filter((c) => c[0] === 'M' || c[0] === 'L').map((c) => ({ x: c[1], y: c[2] }));
+      const pts = [];
+      for (const c of d) {
+        if (c[0] === 'M' || c[0] === 'L') pts.push({ x: c[1], y: c[2] });
+        else if (c[0] === 'Q') pts.push({ x: c[1], y: c[2] }, { x: c[3], y: c[4] });
+        else if (c[0] === 'C') pts.push({ x: c[1], y: c[2] }, { x: c[3], y: c[4] }, { x: c[5], y: c[6] });
+      }
       const bb = bboxOf(pts.length ? pts : [{ x: 0, y: 0 }]);
-      const items = patternPrims(pattern, bb.minX, bb.minY, Math.max(bb.w, 0.01), Math.max(bb.h, 0.01), { color: this.ink });
+      const sz = Math.sqrt(Math.max(bb.w, 0.01) * Math.max(bb.h, 0.01));
+      const gap = Math.max(0.28, Math.min(0.85, sz / 9));
+      const items = patternPrims(pattern, bb.minX, bb.minY, Math.max(bb.w, 0.01), Math.max(bb.h, 0.01), { color: this.ink, gap });
       this._add({ clip: d, items });
       if (stroke) this._add({ d, fill: null, stroke, w, dash, cap, join });
       return this;
@@ -266,7 +273,12 @@ export class Graphics {
 
   /** Закрашенная область → узор (термопринтер): обрезаем узор контуром. */
   patternShape(d, kind, { gap = 0.3, wgt = 0.028 } = {}) {
-    const pts = d.filter((c) => c[0] === 'M' || c[0] === 'L').map((c) => ({ x: c[1], y: c[2] }));
+    const pts = [];
+    for (const c of d) {
+      if (c[0] === 'M' || c[0] === 'L') pts.push({ x: c[1], y: c[2] });
+      else if (c[0] === 'Q') pts.push({ x: c[1], y: c[2] }, { x: c[3], y: c[4] });
+      else if (c[0] === 'C') pts.push({ x: c[1], y: c[2] }, { x: c[3], y: c[4] }, { x: c[5], y: c[6] });
+    }
     const bb = bboxOf(pts);
     const items = patternPrims(kind, bb.minX, bb.minY, bb.w, bb.h, { gap, wgt, color: this.ink });
     return this._add({ clip: d, items });
