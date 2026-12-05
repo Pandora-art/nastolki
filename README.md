@@ -7,8 +7,17 @@
 * **термолента** — рулон шириной ровно 210 мм (как А4) для термопринтера: чёрно-белая,
   без полей, непрерывная лента с линиями «разрезать».
 
-Работает без интернета. Версии: **macOS** (Apple Silicon и Intel), **Windows**, и **один HTML-файл**
-для любого браузера.
+Работает без интернета. Версии: **macOS** (Apple Silicon, нативное приложение), **Windows**
+и **один HTML-файл** для любого браузера (в том числе для Mac на Intel).
+
+## Скачать
+
+Готовые файлы — в разделе [Releases](https://github.com/Pandora-art/nastolki/releases):
+
+* **Nastolki-macOS.dmg** — для Mac с Apple Silicon (M1–M4). Перетащите «Настолки» в «Программы».
+* **Nastolki-Windows-x64.zip** — для Windows 10/11, распаковать и запустить `Nastolki.exe`.
+* **Nastolki-Browser.html** — без установки, открывается в браузере.
+* Примеры PDF (А4 и термолента) — чтобы посмотреть, как выглядит набор до печати.
 
 ![Каталог игр](docs/screenshots/01-katalog-igr.png)
 
@@ -25,6 +34,8 @@
 
 Каждая игра — это обложка с составом набора, страницы с полем и деталями для вырезания и страница правил.
 Кубики даны развёрткой: вырезать, согнуть, склеить.
+
+![«Всмортить всё»](docs/screenshots/06-vsmortit-vsyo.png)
 
 «Всмортить всё» повторяет механику официальной карточной игры Total Rickall (скрытые личности, карты действий, совместная победа). Рисунки во всех тематических наборах авторские, по мотивам; точные арт и тексты правообладателей не копируются, наборы не предназначены для продажи.
 
@@ -43,17 +54,17 @@
 ```bash
 node tools/check-all.mjs            # быстрая проверка всех игр
 node tests/run.mjs                  # автотесты: цвет + ч/б, границы полей, размеры PDF
-node tools/build.mjs                # интерфейс → dist/index.html (один файл) и dist/app/ (Electron)
+node tools/build.mjs                # интерфейс → dist/index.html (один файл) и dist/app/ (для Windows)
 node tools/render-game.mjs chess    # PDF одной игры + PNG страниц в .cache/out
-node tools/release.mjs              # всё сразу: macOS (2), Windows, HTML, инструкции → release/
+node tools/release.mjs              # всё сразу: macOS (нативное), Windows, HTML, инструкции → release/
 ```
 
 Полезное:
 
 ```bash
-node tools/render-game.mjs rick-portal --mono     # чёрно-белый вариант и термолента
+node tools/render-game.mjs total-rickall --mono  # чёрно-белый вариант и термолента
 node tests/run.mjs --only=chess,checkers         # только выбранные игры
-node tools/package-mac.mjs --arch=arm64          # только macOS Apple Silicon
+node tools/package-mac-native.mjs                # только macOS (Swift + WKWebView)
 node tools/package-win.mjs                       # только Windows
 ```
 

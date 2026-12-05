@@ -40,6 +40,11 @@ export async function packageMacNative({ dmg = true, quiet = false } = {}) {
   fs.copyFileSync(bin, path.join(contents, 'MacOS', APP_NAME));
   fs.chmodSync(path.join(contents, 'MacOS', APP_NAME), 0o755);
   fs.copyFileSync(path.join(ROOT, 'native', 'Info.plist'), path.join(contents, 'Info.plist'));
+  for (const key of ['CFBundleShortVersionString', 'CFBundleVersion']) {
+    try {
+      SH('/usr/libexec/PlistBuddy', ['-c', `Set :${key} ${pkg.version}`, path.join(contents, 'Info.plist')]);
+    } catch { /* ключа нет — не критично */ }
+  }
   const html = path.join(L.distHtml);
   if (!fs.existsSync(html)) throw new Error('Сначала соберите интерфейс: node tools/build.mjs');
   fs.copyFileSync(html, path.join(contents, 'Resources', 'index.html'));

@@ -8,7 +8,7 @@ import WebKit
 import UniformTypeIdentifiers
 
 let APP_NAME = "Настолки"
-let APP_VERSION = "1.0.0"
+let APP_VERSION = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
 
 final class Bridge: NSObject, WKScriptMessageHandler {
     weak var webView: WKWebView?
